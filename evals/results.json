@@ -1,0 +1,59 @@
+{
+  "dev": {
+    "routing": {
+      "cases": 75,
+      "tool_accuracy": 1.0,
+      "arg_exact_match": 1.0,
+      "arg_cases": 28,
+      "median_route_us": 9.0,
+      "failures": []
+    },
+    "memory": {
+      "facts": 30,
+      "questions": 40,
+      "hit@1": 0.9,
+      "hit@3": 0.95,
+      "mrr": 0.9208,
+      "misses": [
+        {
+          "q": "what car do I drive",
+          "expected": "User drives a silver Honda Civic",
+          "rank": 3
+        },
+        {
+          "q": "do I eat meat",
+          "expected": "User is vegetarian",
+          "rank": null
+        },
+        {
+          "q": "what's my cat's name",
+          "expected": "User has a cat named Miso",
+          "rank": 2
+        },
+        {
+          "q": "what's my mum's name",
+          "expected": "User's mother is called Farida",
+          "rank": null
+        }
+      ]
+    }
+  },
+  "holdout": {
+    "routing": {
+      "cases": 42,
+      "tool_accuracy": 1.0,
+      "arg_exact_match": 1.0,
+      "arg_cases": 15,
+      "median_route_us": 7.8,
+      "failures": []
+    },
+    "memory": {
+      "facts": 15,
+      "questions": 20,
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "mrr": 1.0,
+      "misses": []
+    }
+  }
+}

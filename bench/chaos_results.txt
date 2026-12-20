@@ -1,0 +1,24 @@
+{
+  "rest_abuse_status_codes": {
+    "405": 912,
+    "200": 156,
+    "404": 65,
+    "400": 95,
+    "422": 272
+  },
+  "ws_abuse": {
+    "errors_sent_back": 284,
+    "abrupt_disconnects": 20
+  },
+  "alive_after_abuse": true,
+  "writes_before_kill": 546,
+  "integrity_check": "ok",
+  "fact_survived": true,
+  "reminder_survived": true,
+  "runs_left_running": 0,
+  "chaos_facts_persisted": 547,
+  "works_after_restart": true,
+  "tracebacks_in_log": 0,
+  "status_5xx": 0
+}
+CHAOS TEST PASSED (log: /tmp/jarvis-chaos-g4a35ag4/server.log)

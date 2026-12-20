@@ -1,0 +1,42 @@
+{"text": "time please", "tool": "get_time"}
+{"text": "jarvis what is the date", "tool": "get_time"}
+{"text": "tell me the time in tokyo", "tool": "get_time"}
+{"text": "weather in Delhi", "tool": "weather", "args": {"city": "Delhi"}}
+{"text": "is it sunny in Madrid today", "tool": "weather", "args": {"city": "Madrid"}}
+{"text": "what's the forecast", "tool": "weather"}
+{"text": "what is 1024 divided by 16", "tool": "calculate", "args": {"expression": "1024 / 16"}}
+{"text": "12.5% of 880", "tool": "calculate"}
+{"text": "compute 45 * 12", "tool": "calculate", "args": {"expression": "45 * 12"}}
+{"text": "what's 2 to the power of 16", "tool": "calculate"}
+{"text": "what is 100 minus 37", "tool": "calculate", "args": {"expression": "100 - 37"}}
+{"text": "convert 3 miles to km", "tool": "convert_units", "args": {"value": 3.0, "from_unit": "miles", "to_unit": "km"}}
+{"text": "how many pounds is 80 kg", "tool": "convert_units"}
+{"text": "98.6 f to c", "tool": "convert_units", "args": {"value": 98.6, "from_unit": "f", "to_unit": "c"}}
+{"text": "remind me in an hour to stretch", "tool": "set_reminder", "args": {"text": "stretch", "when": "in an hour"}}
+{"text": "remind me to pay rent on monday", "tool": "set_reminder"}
+{"text": "remind me at 9:30pm to lock the door", "tool": "set_reminder", "args": {"text": "lock the door", "when": "at 9:30pm"}}
+{"text": "set a reminder for 10 minutes", "tool": "set_reminder"}
+{"text": "do I have any reminders", "tool": "list_reminders"}
+{"text": "cancel reminder 12", "tool": "cancel_reminder", "args": {"reminder_id": 12}}
+{"text": "every evening tell me tomorrow's weather", "tool": "create_routine"}
+{"text": "remember that my blood type is O positive", "tool": "remember"}
+{"text": "my brother's name is Imran", "tool": "remember"}
+{"text": "what's my brother's name", "tool": "recall"}
+{"text": "do you know my blood type", "tool": "recall"}
+{"text": "forget my blood type", "tool": "forget"}
+{"text": "how is my laptop doing", "tool": "system_status"}
+{"text": "ram usage", "tool": "system_status"}
+{"text": "which processes are using the most cpu", "tool": "top_processes"}
+{"text": "list the files in my workspace", "tool": "list_files"}
+{"text": "take a note: book train tickets", "tool": "write_file"}
+{"text": "open reddit", "tool": "open_url", "args": {"url": "reddit.com"}}
+{"text": "visit wikipedia.org", "tool": "open_url", "args": {"url": "wikipedia.org"}}
+{"text": "launch slack", "tool": "open_app", "args": {"name": "slack"}}
+{"text": "who was Nikola Tesla", "tool": "wikipedia", "args": {"topic": "Nikola Tesla"}}
+{"text": "what is a black hole", "tool": "wikipedia", "args": {"topic": "black hole"}}
+{"text": "search for vegetarian recipes with paneer", "tool": "web_search"}
+{"text": "hello there", "tool": null}
+{"text": "thank you jarvis", "tool": null}
+{"text": "write me a cover letter for an internship", "tool": null}
+{"text": "summarise the history of rome in three sentences", "tool": null}
+{"text": "what's the weather in Oslo and remind me in 30 minutes to leave", "tools": ["weather", "set_reminder"]}

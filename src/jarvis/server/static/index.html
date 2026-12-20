@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>J.A.R.V.I.S.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='35%' cy='30%'><stop offset='0' stop-color='%23ffd1e3'/><stop offset='.45' stop-color='%23ff4d8d'/><stop offset='1' stop-color='%236b3cff'/></radialGradient></defs><circle cx='50' cy='50' r='44' fill='url(%23g)'/></svg>" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body data-state="STANDBY">
+  <!-- one icon set for the whole HUD: 24px grid, 1.75 stroke, round joins -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V6.5a2 2 0 0 0-3-2ZM15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6Z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10.5v3M21 12h0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="wordmark">Jarvis</span>
+      <button id="mode" class="pill" type="button" title="Online brain settings">connecting…</button>
+    </div>
+    <div class="telemetry" id="telemetry" aria-label="This computer">
+      <div class="gauge" data-key="cpu"><span class="g-label">CPU</span><div class="g-bar"><i></i></div><span class="g-val">–</span></div>
+      <div class="gauge" data-key="ram"><span class="g-label">Memory</span><div class="g-bar"><i></i></div><span class="g-val">–</span></div>
+      <div class="gauge" data-key="disk"><span class="g-label">Disk</span><div class="g-bar"><i></i></div><span class="g-val">–</span></div>
+      <div class="gauge" data-key="bat"><span class="g-label">Battery</span><div class="g-bar"><i></i></div><span class="g-val">–</span></div>
+    </div>
+    <div class="top-actions">
+      <button id="memBtn" class="chip" title="What I remember about you"><svg class="ic"><use href="#i-memory"/></svg><span id="factCount">0</span></button>
+      <button id="remBtn" class="chip" title="Reminders and routines"><svg class="ic"><use href="#i-bell"/></svg><span id="remCount">0</span></button>
+      <span id="clock" class="clock">--:--</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="voice" aria-label="Voice">
+      <div class="orb-wrap">
+        <canvas id="core" width="640" height="640" aria-hidden="true"></canvas>
+      </div>
+      <h1 id="coreState" class="state" aria-live="polite">ready</h1>
+      <div id="caption" class="caption"></div>
+      <div class="voice-controls">
+        <button id="micBtn" class="mic" title="Talk to Jarvis (Ctrl+Space)" aria-label="Talk to Jarvis"><svg class="ic"><use href="#i-mic"/></svg></button>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" id="wakeToggle" /><span class="track"></span><span>Listen for “Jarvis”</span></label>
+          <label class="switch"><input type="checkbox" id="ttsToggle" checked /><span class="track"></span><span>Speak replies</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat" aria-label="Conversation">
+      <div id="log" class="log" aria-live="polite"></div>
+      <form id="composer" class="composer" autocomplete="off">
+        <div id="attachments" class="attachments"></div>
+        <div class="composer-row">
+          <button type="button" id="eyeBtn" class="tool" title="Let Jarvis see your screen" aria-label="Share screen"><svg class="ic"><use href="#i-eye"/></svg></button>
+          <label class="tool" title="Attach an image" aria-label="Attach image"><svg class="ic"><use href="#i-clip"/></svg><input id="fileInput" type="file" accept="image/*" hidden /></label>
+          <input id="input" placeholder="Ask anything, or try “remind me at 6 to call mum”" maxlength="8000" aria-label="Message" />
+          <button type="submit" class="send" title="Send" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="activity" aria-label="What Jarvis is doing">
+      <h2 class="rail-title">Working on <span id="runInfo" class="muted"></span></h2>
+      <div id="ops" class="ops-list"><p class="empty">Tool calls show up here as Jarvis works.</p></div>
+      <h2 class="rail-title">Thinking</h2>
+      <div id="thoughts" class="thoughts muted">Reasoning appears here when the online brain is connected.</div>
+    </aside>
+  </main>
+
+  <div id="approval" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="apTitle">
+    <div class="modal-card warn">
+      <div class="modal-head"><span id="apRisk" class="risk"></span><h2 id="apTitle">Jarvis needs your OK</h2></div>
+      <p class="muted">It wants to run <b id="apTool"></b> with:</p>
+      <pre id="apArgs"></pre>
+      <div class="modal-actions">
+        <button id="apDeny" class="btn danger">Deny</button>
+        <button id="apAlways" class="btn ghost">Allow for this session</button>
+        <button id="apAllow" class="btn primary">Allow once</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="keySetup" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+    <form id="keyForm" class="modal-card key-card" autocomplete="off">
+      <div class="modal-head"><span class="key-icon"><svg class="ic"><use href="#i-key"/></svg></span><h2 id="keyTitle">Connect the online brain</h2></div>
+      <p class="muted">Paste your <b id="keyProvider">Google Gemini</b> API key. Jarvis checks it, saves it to
+        <code>.env</code> as <code id="keyName">GOOGLE_API_KEY</code> on this computer, and goes online right away.</p>
+      <p class="muted small" id="keyHelp">No key yet? Create one free at
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+      <div class="key-row">
+        <input id="keyInput" type="password" placeholder="Paste your API key" spellcheck="false" autocomplete="off" required minlength="10" maxlength="300" aria-label="API key" />
+        <button type="button" id="keyShow" class="tool" title="Show or hide the key" aria-label="Show or hide the key"><svg class="ic"><use href="#i-eye"/></svg></button>
+      </div>
+      <p id="keyError" class="key-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" id="keySkip" class="btn ghost">Not now</button>
+        <button type="submit" id="keySave" class="btn primary">Save and connect</button>
+      </div>
+    </form>
+  </div>
+
+  <aside id="drawer" class="drawer" hidden>
+    <div class="drawer-head"><h2 id="drawerTitle"></h2><button id="drawerClose" class="tool" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <video id="screenVideo" hidden muted playsinline></video>
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

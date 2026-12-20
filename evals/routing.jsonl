@@ -1,0 +1,75 @@
+{"text": "jarvis what's the time", "tool": "get_time"}
+{"text": "could you tell me the time please", "tool": "get_time"}
+{"text": "what day is it today", "tool": "get_time"}
+{"text": "ok jarvis, current time?", "tool": "get_time"}
+{"text": "what's the weather like", "tool": "weather"}
+{"text": "how's the weather in Tokyo", "tool": "weather", "args": {"city": "Tokyo"}}
+{"text": "will it rain in London tomorrow", "tool": "weather", "args": {"city": "London"}}
+{"text": "temperature in San Francisco", "tool": "weather", "args": {"city": "San Francisco"}}
+{"text": "is it cold outside", "tool": "weather"}
+{"text": "forecast for Mumbai", "tool": "weather", "args": {"city": "Mumbai"}}
+{"text": "what is 245 divided by 5", "tool": "calculate", "args": {"expression": "245 / 5"}}
+{"text": "calculate 18% of 3200", "tool": "calculate"}
+{"text": "what's 3 to the power of 8", "tool": "calculate"}
+{"text": "19.99 * 3", "tool": "calculate", "args": {"expression": "19.99 * 3"}}
+{"text": "how much is 1200 minus 345", "tool": "calculate", "args": {"expression": "1200 - 345"}}
+{"text": "square root of 625", "tool": "calculate", "args": {"expression": "sqrt(625)"}}
+{"text": "what's 7 squared", "tool": "calculate"}
+{"text": "convert 70 kg to lbs", "tool": "convert_units", "args": {"value": 70.0, "from_unit": "kg", "to_unit": "lbs"}}
+{"text": "how many miles is 42 km", "tool": "convert_units"}
+{"text": "25 c to f", "tool": "convert_units", "args": {"value": 25.0, "from_unit": "c", "to_unit": "f"}}
+{"text": "convert 6 feet to cm", "tool": "convert_units", "args": {"value": 6.0, "from_unit": "feet", "to_unit": "cm"}}
+{"text": "512 mb in gb", "tool": "convert_units", "args": {"value": 512.0, "from_unit": "mb", "to_unit": "gb"}}
+{"text": "remind me in 15 minutes to take the pizza out", "tool": "set_reminder", "args": {"text": "take the pizza out", "when": "in 15 minutes"}}
+{"text": "remind me to water the plants at 6pm", "tool": "set_reminder", "args": {"text": "water the plants", "when": "at 6pm"}}
+{"text": "remind me tomorrow at 8am to submit the assignment", "tool": "set_reminder", "args": {"text": "submit the assignment", "when": "tomorrow at 8am"}}
+{"text": "set a timer for 25 minutes", "tool": "set_reminder"}
+{"text": "remind me every day at 10pm to journal", "tool": "set_reminder", "args": {"text": "journal", "when": "every day at 10pm"}}
+{"text": "please remind me about the dentist on friday", "tool": "set_reminder"}
+{"text": "set an alarm for 7am", "tool": "set_reminder"}
+{"text": "what reminders do I have", "tool": "list_reminders"}
+{"text": "list reminders", "tool": "list_reminders"}
+{"text": "delete reminder 4", "tool": "cancel_reminder", "args": {"reminder_id": 4}}
+{"text": "every morning brief me on my reminders", "tool": "create_routine"}
+{"text": "every monday at 9 give me a summary of my notes", "tool": "create_routine"}
+{"text": "remember that my passport expires in June 2028", "tool": "remember"}
+{"text": "remember my wifi password hint is the cat's name", "tool": "remember"}
+{"text": "my favourite food is biryani", "tool": "remember"}
+{"text": "my manager is called Priya", "tool": "remember"}
+{"text": "note that I'm vegetarian", "tool": "remember"}
+{"text": "what's my favourite food", "tool": "recall", "args": {"query": "favourite food"}}
+{"text": "who is my manager", "tool": "recall", "args": {"query": "manager"}}
+{"text": "do you remember when my passport expires", "tool": "recall"}
+{"text": "what do you know about me", "tool": "recall"}
+{"text": "forget my wifi password hint", "tool": "forget"}
+{"text": "how's my system doing", "tool": "system_status"}
+{"text": "battery level", "tool": "system_status"}
+{"text": "how much disk space do I have", "tool": "system_status"}
+{"text": "cpu usage", "tool": "system_status"}
+{"text": "what's using my memory", "tool": "top_processes"}
+{"text": "show the top processes", "tool": "top_processes"}
+{"text": "show me my files", "tool": "list_files"}
+{"text": "read file notes.md", "tool": "read_file", "args": {"path": "notes.md"}}
+{"text": "take a note: call the plumber", "tool": "write_file"}
+{"text": "save a note: idea for app, flashcards from lectures", "tool": "write_file"}
+{"text": "open github.com", "tool": "open_url", "args": {"url": "github.com"}}
+{"text": "go to youtube", "tool": "open_url", "args": {"url": "youtube.com"}}
+{"text": "open https://news.ycombinator.com", "tool": "open_url"}
+{"text": "launch vs code", "tool": "open_app"}
+{"text": "open spotify", "tool": "open_app", "args": {"name": "spotify"}}
+{"text": "start firefox", "tool": "open_app", "args": {"name": "firefox"}}
+{"text": "who is Ada Lovelace", "tool": "wikipedia", "args": {"topic": "Ada Lovelace"}}
+{"text": "what is photosynthesis", "tool": "wikipedia", "args": {"topic": "photosynthesis"}}
+{"text": "tell me about the Eiffel Tower", "tool": "wikipedia", "args": {"topic": "the Eiffel Tower"}}
+{"text": "search the web for cheap flights to Bali", "tool": "web_search"}
+{"text": "google how to center a div", "tool": "web_search", "args": {"query": "how to center a div"}}
+{"text": "look up the latest python release", "tool": "web_search"}
+{"text": "hi", "tool": null}
+{"text": "good morning jarvis", "tool": null}
+{"text": "thanks!", "tool": null}
+{"text": "what can you do", "tool": null}
+{"text": "write a haiku about rain", "tool": null}
+{"text": "explain recursion to me like I'm five", "tool": null}
+{"text": "what's the time and the weather in Berlin", "tools": ["get_time", "weather"]}
+{"text": "what is 9 times 9 and then convert 10 km to miles", "tools": ["calculate", "convert_units"]}
+{"text": "how's my battery and what time is it", "tools": ["system_status", "get_time"]}

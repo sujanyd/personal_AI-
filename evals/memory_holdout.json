@@ -1,0 +1,41 @@
+{
+  "facts": {
+    "brother": "User's brother Imran is a doctor in Chennai",
+    "blood": "User's blood type is O positive",
+    "shoe": "User's shoe size is UK 9",
+    "sport": "User plays badminton on Sunday mornings",
+    "tea": "User dislikes green tea",
+    "hometown": "User grew up in Durgapur",
+    "client": "User's biggest client is Northwind Traders",
+    "os": "User runs Arch Linux on the desktop",
+    "plant": "User has a monstera plant that needs water every Thursday",
+    "grandma": "User's grandmother's birthday is 5 November",
+    "netflix": "User is watching Severance",
+    "savings": "User is saving for a trip to Japan in April",
+    "landlord": "User's landlord is Mr. Banerjee",
+    "keyboard": "User types on a split ergonomic keyboard",
+    "course": "User is taking an online course on distributed systems"
+  },
+  "questions": [
+    {"q": "what does Imran do", "fact": "brother"},
+    {"q": "what's my blood type", "fact": "blood"},
+    {"q": "what size shoes do I wear", "fact": "shoe"},
+    {"q": "when do I play badminton", "fact": "sport"},
+    {"q": "should you order me a green tea", "fact": "tea"},
+    {"q": "where did I grow up", "fact": "hometown"},
+    {"q": "who is my biggest client", "fact": "client"},
+    {"q": "which linux distro do I use", "fact": "os"},
+    {"q": "when should I water the monstera", "fact": "plant"},
+    {"q": "when is grandma's birthday", "fact": "grandma"},
+    {"q": "what show am I watching", "fact": "netflix"},
+    {"q": "what am I saving money for", "fact": "savings"},
+    {"q": "who is my landlord", "fact": "landlord"},
+    {"q": "what keyboard do I use", "fact": "keyboard"},
+    {"q": "what course am I taking", "fact": "course"},
+    {"q": "Japan trip", "fact": "savings"},
+    {"q": "Northwind", "fact": "client"},
+    {"q": "Severance", "fact": "netflix"},
+    {"q": "is my brother a doctor", "fact": "brother"},
+    {"q": "my plant", "fact": "plant"}
+  ]
+}

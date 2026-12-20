@@ -1,0 +1,14 @@
+services:
+  jarvis:
+    build: .
+    image: jarvis-assistant:latest
+    ports:
+      - "127.0.0.1:8765:8765"
+    env_file: .env
+    environment:
+      JARVIS_HOST: 0.0.0.0
+    volumes:
+      - jarvis-data:/data
+    restart: unless-stopped
+volumes:
+  jarvis-data:
