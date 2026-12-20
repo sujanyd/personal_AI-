@@ -332,7 +332,3 @@ bench/            load test, chaos test and latest results
 * Desktop control is limited to launching apps and URLs; deeper OS automation would need its own
   permission tier.
 * Single-user by design. Multi-user would need accounts and per-user stores.
-
-## License
-
-MIT
