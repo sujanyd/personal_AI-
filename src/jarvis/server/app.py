@@ -459,4 +459,8 @@ async def _record_metrics(j: Jarvis, metrics: Metrics) -> None:
 
 def factory() -> FastAPI:
     """Uvicorn entry point: ``uvicorn jarvis.server.app:factory --factory``."""
-    return create_app()
+    from jarvis.server.command_centre import router as cc_router
+
+    app = create_app()
+    app.include_router(cc_router)
+    return app

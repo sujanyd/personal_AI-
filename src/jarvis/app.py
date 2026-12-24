@@ -6,6 +6,7 @@ import logging
 import sqlite3
 from dataclasses import dataclass
 
+from jarvis.agents import AgentRegistry, AgentStore, seed_builtin_agents
 from jarvis.approvals import ApprovalGate
 from jarvis.brain.agent import Agent
 from jarvis.brain.llm import LLM, make_llm
@@ -27,12 +28,14 @@ class Jarvis:
     registry: ToolRegistry
     scheduler: Scheduler
     agent: Agent
+    agents: AgentRegistry
 
     async def start(self) -> None:
         self.scheduler.start()
 
     async def stop(self) -> None:
         await self.scheduler.stop()
+        self.agents.store.close()
         self.memory.close()
 
 
@@ -61,10 +64,14 @@ def create_jarvis(
         llm = make_llm(settings)
     agent = Agent(settings, registry, memory, bus, gate, llm, scheduler)
     scheduler.routine_runner = agent.run_routine
+    agent_store = AgentStore(settings.db_path)
+    agent_registry = AgentRegistry(agent_store, bus)
+    seed_builtin_agents(agent_registry)
     log.info(
-        "JARVIS ready: %d tools, %s mode, approval=%s",
+        "JARVIS ready: %d tools, %d agents, %s mode, approval=%s",
         len(registry),
+        len(agent_registry.list()),
         agent.mode,
         settings.approval_mode.value,
     )
-    return Jarvis(settings, memory, bus, gate, registry, scheduler, agent)
+    return Jarvis(settings, memory, bus, gate, registry, scheduler, agent, agent_registry)

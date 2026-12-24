@@ -385,12 +385,12 @@ document.addEventListener("keydown", (e) => {
 // microphone level while listening, ripple while Jarvis speaks and churn while it thinks.
 const cv = $("#core"), cx = cv.getContext("2d");
 const PALETTES = {
-  STANDBY: ["#ff4d8d", "#6b3cff", "#5bc8ff"],
-  LISTENING: ["#5bc8ff", "#6b3cff", "#3ee6a8"],
-  PROCESSING: ["#ffb547", "#ff4d8d", "#6b3cff"],
-  SPEAKING: ["#ff4d8d", "#ff8a5c", "#6b3cff"],
-  "AWAITING PERMISSION": ["#ffb547", "#ff5c5c", "#6b3cff"],
-  "YES, SIR?": ["#5bc8ff", "#ff4d8d", "#6b3cff"],
+  STANDBY: ["#00e5ff", "#0284c7", "#38bdf8"],
+  LISTENING: ["#38bdf8", "#00e5ff", "#10b981"],
+  PROCESSING: ["#ffb800", "#00e5ff", "#0284c7"],
+  SPEAKING: ["#00e5ff", "#7dd3fc", "#0ea5e9"],
+  "AWAITING PERMISSION": ["#ffb800", "#ff4d4f", "#0284c7"],
+  "YES, SIR?": ["#38bdf8", "#00e5ff", "#7dd3fc"],
 };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let t0 = performance.now(), energy = 0;
@@ -425,12 +425,44 @@ function draw(now) {
     cx.fillStyle = g; blob(t, r, amp, seed, speed); cx.fill();
   });
   cx.globalCompositeOperation = "source-over";
-  // a thin orbit line that tilts with time gives the orb depth
-  cx.rotate(t * 0.15);
+  // Outer Arc-Reactor precision degree ticks
+  cx.save();
+  cx.rotate(t * 0.12);
+  cx.strokeStyle = `${a}55`;
+  cx.lineWidth = 1.5;
+  for (let i = 0; i < 36; i++) {
+    const ang = (i / 36) * Math.PI * 2;
+    const r1 = base * 1.58, r2 = i % 3 === 0 ? base * 1.72 : base * 1.65;
+    cx.beginPath();
+    cx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+    cx.lineTo(Math.cos(ang) * r2, Math.sin(ang) * r2);
+    cx.stroke();
+  }
+  cx.restore();
+
+  // Counter-rotating segmented holographic rings
+  cx.save();
+  cx.rotate(-t * (0.28 + energy * 0.6));
+  cx.strokeStyle = `${d}99`;
+  cx.lineWidth = 2.5;
+  cx.setLineDash([28, 16, 10, 16]);
+  cx.beginPath(); cx.arc(0, 0, base * 1.38, 0, Math.PI * 2); cx.stroke();
+  cx.restore();
+
+  cx.save();
+  cx.rotate(t * (0.42 + energy * 0.8));
+  cx.strokeStyle = `${a}cc`;
+  cx.lineWidth = 2;
+  cx.setLineDash([48, 24]);
+  cx.beginPath(); cx.arc(0, 0, base * 1.18, 0, Math.PI * 2); cx.stroke();
+  cx.restore();
+
+  // Tilted orbital telemetry ring + node
+  cx.rotate(t * 0.18);
   cx.strokeStyle = `${a}66`; cx.lineWidth = 1.5;
-  cx.beginPath(); cx.ellipse(0, 0, base * 1.45, base * 0.42, 0.4, 0, Math.PI * 2); cx.stroke();
-  cx.fillStyle = "#fff"; const o = t * 0.9;
-  cx.beginPath(); cx.arc(Math.cos(o) * base * 1.45 * Math.cos(0.4) - Math.sin(o) * base * 0.42 * Math.sin(0.4), Math.cos(o) * base * 1.45 * Math.sin(0.4) + Math.sin(o) * base * 0.42 * Math.cos(0.4), 4, 0, Math.PI * 2); cx.fill();
+  cx.beginPath(); cx.ellipse(0, 0, base * 1.48, base * 0.44, 0.4, 0, Math.PI * 2); cx.stroke();
+  cx.fillStyle = "#e0f7ff"; const o = t * 1.1;
+  cx.beginPath(); cx.arc(Math.cos(o) * base * 1.48 * Math.cos(0.4) - Math.sin(o) * base * 0.44 * Math.sin(0.4), Math.cos(o) * base * 1.48 * Math.sin(0.4) + Math.sin(o) * base * 0.44 * Math.cos(0.4), 4.5, 0, Math.PI * 2); cx.fill();
   cx.restore();
   requestAnimationFrame(draw);
 }

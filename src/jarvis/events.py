@@ -29,6 +29,13 @@ EventType = Literal[
     "memory.saved",
     "notice",
     "mode.changed",
+    "agent.lifecycle",
+    "agent.message",
+    "workflow.started",
+    "workflow.finished",
+    "task.assigned",
+    "task.completed",
+    "task.failed",
 ]
 
 
