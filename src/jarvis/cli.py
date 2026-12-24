@@ -130,10 +130,19 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("mcp", help="serve Jarvis' tools to other AI apps over MCP (stdio)")
     args = parser.parse_args(argv)
 
+    from logging.handlers import RotatingFileHandler
+
+    log_dir = get_settings().data_dir / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-        stream=sys.stderr,
+        handlers=[
+            logging.StreamHandler(sys.stderr),
+            RotatingFileHandler(
+                log_dir / "jarvis.log", maxBytes=2_000_000, backupCount=3, encoding="utf-8"
+            ),
+        ],
     )
     if args.cmd == "app":
         from jarvis.desktop import run_app

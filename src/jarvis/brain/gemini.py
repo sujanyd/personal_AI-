@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import random
 import time
 import uuid
 from typing import Any
@@ -309,12 +310,15 @@ class GeminiLLM:
                         if resp.status_code in RETRY_STATUSES:
                             self._busy_until[model] = time.monotonic() + BUSY_COOLDOWN_S
                         if resp.status_code in RETRY_STATUSES and not last:
+                            delay = min(0.25 * (2**attempt) + random.uniform(0, 0.25), 2.0)
                             log.warning(
-                                "%s answered %d; trying %s",
+                                "%s answered %d; retrying with %s in %.2fs",
                                 model,
                                 resp.status_code,
                                 plan[attempt + 1],
+                                delay,
                             )
+                            await asyncio.sleep(delay)
                             continue
                         raise self._error(resp.status_code, detail)
                     async for line in resp.aiter_lines():

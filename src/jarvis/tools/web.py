@@ -104,7 +104,12 @@ async def web_search(args: SearchArgs, ctx: ToolContext) -> ToolResult:
                 "rate-limiting; try again in a minute)"
             )
         return ToolResult.error(f"No results for {args.query!r}")
-    text = "(web search unavailable, showing Wikipedia results)\n" if source != "web" else ""
+    text = (
+        "(web search unavailable/rate-limited; showing Wikipedia encyclopedia results, "
+        "which may not reflect recent news)\n"
+        if source != "web"
+        else ""
+    )
     text += "\n".join(
         f"{i}. {r['title']} - {r['url']}\n   {r['snippet']}" for i, r in enumerate(results, 1)
     )

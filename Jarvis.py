@@ -7,6 +7,7 @@ straight away. Close the Jarvis window to stop it.
 """
 
 import os
+import shutil
 import subprocess
 import sys
 import venv
@@ -24,6 +25,11 @@ def has(module: str) -> bool:
 def setup() -> None:
     if sys.version_info < (3, 11):  # noqa: UP036 - the launcher may run on an old system Python
         sys.exit(f"Jarvis needs Python 3.11 or newer; this is {sys.version.split()[0]}.")
+    uv = shutil.which("uv")
+    if uv and (not PY.exists() or not (has("jarvis") and has("webview"))):
+        print("Setting up Jarvis and the app window with uv …")
+        subprocess.run([uv, "sync", "--extra", "desktop"], cwd=ROOT, check=True)
+        return
     if not PY.exists():
         print("First run: creating a private Python environment in .venv …")
         venv.create(VENV, with_pip=True)
